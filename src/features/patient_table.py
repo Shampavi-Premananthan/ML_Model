@@ -51,3 +51,43 @@ def build_patient_table(clean_df: pd.DataFrame, n_first: int = N_FIRST_READINGS)
 
 def feature_columns(tab: pd.DataFrame) -> list[str]:
     return [c for c in tab.columns if c != TARGET]
+
+
+# ---------------------------------------------------------------------------
+# Trajectory features (how vitals move over the first N readings)
+# ---------------------------------------------------------------------------
+TRAJ_VITALS = ["HR", "RR", "SBP", "SpO2"]
+
+
+def _slope(values: pd.Series) -> float:
+    """Least-squares slope per reading; 0.0 when fewer than 3 valid points ("no observed trend")."""
+    import numpy as np
+    y = values.dropna().to_numpy(dtype=float)
+    if len(y) < 3:
+        return 0.0
+    return float(np.polyfit(np.arange(len(y)), y, 1)[0])
+
+
+def trajectory_features(clean_df: pd.DataFrame, n_first: int = N_FIRST_READINGS) -> pd.DataFrame:
+    """Slope and standard deviation of HR, RR, SBP, SpO2 over the first n_first readings.
+
+    Missing (too few points) is filled with 0.0 on purpose: leaving NaN would let a model
+    learn "short stay", and stay length is not known at prediction time.
+    """
+    early = clean_df.groupby(ID_COL, sort=True).head(n_first)
+    out = {}
+    for v in TRAJ_VITALS:
+        g = early.groupby(ID_COL, sort=True)[v]
+        out[f"{v}_slope"] = g.apply(_slope)
+        out[f"{v}_std"] = g.std(ddof=1).fillna(0.0)
+    res = pd.DataFrame(out)
+    res.index.name = ID_COL
+    return res
+
+
+def build_full_table(clean_df: pd.DataFrame, n_first: int = N_FIRST_READINGS) -> pd.DataFrame:
+    """Patient table with the early-mean features plus trajectory features."""
+    base = build_patient_table(clean_df, n_first)
+    traj = trajectory_features(clean_df, n_first)
+    cols = [c for c in base.columns if c != TARGET]
+    return base[cols].join(traj).join(base[TARGET])

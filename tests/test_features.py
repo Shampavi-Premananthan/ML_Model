@@ -41,3 +41,25 @@ def test_derived_features_formulas():
 def test_static_value_taken_from_first_non_missing():
     tab = build_patient_table(_rows(1, 4, 1), n_first=2)
     assert tab.loc[1, "Na"] == 139.0  # present only on the last row, still found
+
+
+def test_trajectory_features_use_only_first_n_and_fill_short_with_zero():
+    from src.features.patient_table import trajectory_features
+    df = pd.concat([_rows(1, 10, 1), _rows(2, 2, 0)], ignore_index=True)
+    a = trajectory_features(df, n_first=5)
+    df2 = df.copy(); df2.loc[(df2.ID == 1) & (df2.index >= 5), "HR"] = 500
+    b = trajectory_features(df2, n_first=5)
+    pd.testing.assert_frame_equal(a, b)                  # later readings never matter
+    assert abs(a.loc[1, "SBP_slope"] - 1.0) < 1e-9                 # SBP rises 1 per reading
+    assert a.loc[2, "SBP_slope"] == 0.0                  # <3 points -> 0, not NaN
+    assert not a.isna().any().any()
+
+
+def test_feature_sets_are_nested_sensible():
+    from src.features.feature_sets import feature_sets
+    from src.features.patient_table import build_full_table
+    tab = build_full_table(pd.concat([_rows(1, 8, 1), _rows(2, 6, 0)], ignore_index=True))
+    fs = feature_sets(tab)
+    assert set(fs["V1 early_mean"]) < set(fs["V2 early_trajectory"])
+    assert "Outcome" not in fs["V2 early_trajectory"]
+    assert len(fs["V3 paper_informed"]) == 10
