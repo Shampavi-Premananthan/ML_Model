@@ -39,3 +39,26 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def variants_table() -> None:
+    p = ARTIFACT_DIR / "evaluation" / "cv_variants.json"
+    d = json.loads(p.read_text())
+    lines = ["# Feature-set comparison (patient level, same CV splits for every row)", "",
+             "All three feature sets were declared before evaluation; every result is reported.", "",
+             "| Feature set | #feat | Model | ROC-AUC (95% CI) | PR-AUC, death (95% CI) | Brier | Balanced acc. |",
+             "|---|---|---|---|---|---|---|"]
+    for v, blk in d["variants"].items():
+        for m, r in blk["results"].items():
+            lines.append(
+                f"| {v} | {blk['n_features']} | {m} | {r['roc_auc']['mean']:.3f} "
+                f"({r['roc_auc_ci95'][0]:.2f}–{r['roc_auc_ci95'][1]:.2f}) | "
+                f"{r['pr_auc_minority']['mean']:.3f} ({r['pr_auc_ci95'][0]:.2f}–{r['pr_auc_ci95'][1]:.2f}) | "
+                f"{r['brier']['mean']:.3f} | {r['balanced_acc']['mean']:.3f} |")
+    lines += ["", "Reading: intervals overlap heavily (19 deaths), so no feature set or model is "
+              "shown to be better. Trajectory features (V2) did not help.", ""]
+    (REPORT_DIR / "feature_set_comparison.md").write_text("\n".join(lines))
+
+
+if __name__ == "__main__":
+    variants_table()
