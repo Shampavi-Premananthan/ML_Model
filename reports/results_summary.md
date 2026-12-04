@@ -1,6 +1,6 @@
 # Cross-validated results (patient level)
 
-112 patients, 19 in the minority class (Outcome = 0). Validation: RepeatedStratifiedKFold 5x10, seed 42.
+112 patients, 19 in the minority class (Outcome = 0 = hospital death, per the source paper). Validation: RepeatedStratifiedKFold 5x10, seed 42.
 Mean ± SD across repeats; 95% CI = bootstrap over patients. Sensitivity/specificity are for the minority class at a threshold equal to the training-fold minority prevalence (not tuned on test data).
 
 | Group | Model | ROC-AUC (95% CI) | PR-AUC minority (95% CI) | Brier | Balanced acc. | Sens. | Spec. |

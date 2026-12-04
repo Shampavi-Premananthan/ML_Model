@@ -3,7 +3,7 @@
 The modelling table has ONE row per patient, so splitting rows == splitting patients and
 no patient can appear in both train and test. `assert_no_patient_overlap` checks it.
 
-Minority class: Outcome == 0 (19 of 112 patients). We report PR-AUC for that class
+Minority class: Outcome == 0 = hospital death per the source paper (19 of 112 patients). We report PR-AUC for that class
 because accuracy is misleading when 83% of patients share one label.
 """
 from __future__ import annotations

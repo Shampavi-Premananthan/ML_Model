@@ -17,7 +17,7 @@ def main() -> None:
             rows.append((g, name, r))
     lines = ["# Cross-validated results (patient level)", "",
              f"{meta['n_patients']} patients, {meta['n_minority']} in the minority class "
-             f"(Outcome = 0). Validation: {meta['cv']}, seed {meta['seed']}.",
+             f"(Outcome = 0 = hospital death, per the source paper). Validation: {meta['cv']}, seed {meta['seed']}.",
              "Mean ± SD across repeats; 95% CI = bootstrap over patients. "
              "Sensitivity/specificity are for the minority class at a threshold equal to "
              "the training-fold minority prevalence (not tuned on test data).", "",
