@@ -8,5 +8,7 @@ __pycache__/
 data/raw/*
 data/processed/*
 data/published/*.csv
+reports/CardioGuard_SL_*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+.venv311/

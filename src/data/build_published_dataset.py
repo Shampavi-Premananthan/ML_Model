@@ -59,7 +59,7 @@ the original authors keep credit for collecting them.
 - **Accompanying paper:** Rajapaksha, L.T.W.; Vidanagamachchi, S.M.; Gunawardena, S.;
   Thambawita, V. *An Open-Access Dataset of Hospitalized Cardiac-Arrest Patients:
   Machine-Learning-Based Predictions Using Clinical Documentation.* BioMedInformatics 2024,
-  4(1), 3. https://doi.org/10.3390/biomedinformatics4010003
+  4(1), 34-49. https://doi.org/10.3390/biomedinformatics4010003
 - **Licence of the original and of this derived dataset:** Creative Commons Attribution 4.0
   International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ . No additional
   restrictions are applied. The original authors confirmed by email (5 Dec 2026) that
@@ -148,6 +148,9 @@ Units are **not stated in the source**; the notes show only what the values look
 - Laboratory columns are about {lab_miss} missing at row level; they are mostly constant per patient.
 - Time of death relative to the readings is unknown, so models trained here estimate risk from early
   readings but are **not** a validated early-warning system.
+- Several blood-test columns have a dominant value that differs by outcome (for example
+  Urea 40 in 12 of 19 deaths, 41 in 29 of 93 survivors). This may reflect outcome-dependent
+  filling of missing values in the source; it is not confirmed. Use these columns with caution.
 - Research use only. Not for clinical decision-making.
 """
     (OUT / "README.md").write_text(card)
