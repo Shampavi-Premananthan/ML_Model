@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import (average_precision_score, balanced_accuracy_score,
-                             brier_score_loss, roc_auc_score)
+                             brier_score_loss, log_loss, roc_auc_score)
 from sklearn.model_selection import RepeatedStratifiedKFold
 
 from src.config import SEED
@@ -50,20 +50,25 @@ def _metrics(y_true: np.ndarray, p_min: np.ndarray, y_pred_min: np.ndarray) -> d
         "roc_auc": roc_auc_score(is_min, p_min),
         "pr_auc_minority": average_precision_score(is_min, p_min),
         "brier": brier_score_loss(is_min, p_min),
+        "log_loss": log_loss(is_min, np.clip(p_min, 1e-6, 1 - 1e-6)),
         "balanced_acc": balanced_accuracy_score(is_min, y_pred_min),
         "sensitivity_minority": tp / (tp + fn) if tp + fn else np.nan,
         "specificity_minority": tn / (tn + fp) if tn + fp else np.nan,
     }
 
 
-def evaluate(model, X: pd.DataFrame, y: np.ndarray, splits, n_boot: int = 2000, seed: int = SEED):
+def evaluate(model, X: pd.DataFrame, y: np.ndarray, splits, n_boot: int = 2000, seed: int = SEED,
+             return_oof: bool = False):
     """Out-of-fold predictions per repeat -> metrics per repeat -> mean/sd, plus bootstrap CI."""
     t0 = time.time()
     n_repeats = max(r for r, _, _ in splits) + 1
     oof_p = np.full((n_repeats, len(y)), np.nan)
     oof_pred = np.full((n_repeats, len(y)), -1)
+    chosen = []  # hyperparameters picked inside each outer training fold (tuned models only)
     for r, tr, te in splits:
         m = clone(model).fit(X.iloc[tr], y[tr])
+        if hasattr(m, "best_params_"):
+            chosen.append({k: (v if v is None or isinstance(v, (int, float, str)) else str(v)) for k, v in m.best_params_.items()})
         p = _minority_proba(m, X.iloc[te])
         thr = float((y[tr] == MINORITY).mean())  # training-fold prevalence, never tuned on test
         oof_p[r, te] = p
@@ -85,4 +90,8 @@ def evaluate(model, X: pd.DataFrame, y: np.ndarray, splits, n_boot: int = 2000, 
     summary["roc_auc_ci95"] = [float(np.percentile(aucs, 2.5)), float(np.percentile(aucs, 97.5))]
     summary["pr_auc_ci95"] = [float(np.percentile(aps, 2.5)), float(np.percentile(aps, 97.5))]
     summary["runtime_s"] = round(time.time() - t0, 1)
+    if chosen:
+        summary["chosen_params_per_outer_fold"] = chosen
+    if return_oof:
+        return summary, mean_p
     return summary

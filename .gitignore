@@ -7,5 +7,6 @@ __pycache__/
 # Source dataset is NOT redistributed here (see data/README.md)
 data/raw/*
 data/processed/*
+data/published/*.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep

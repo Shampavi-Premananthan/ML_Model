@@ -1,0 +1,191 @@
+{
+  "model": "rf",
+  "features": "V3 paper_informed",
+  "seed": 42,
+  "outer_cv": "RepeatedStratifiedKFold 5x5",
+  "inner_cv": "RepeatedStratifiedKFold 3x2",
+  "inner_scoring": "neg_log_loss",
+  "n_iter": 8,
+  "search_space": {
+    "model__min_samples_leaf": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "8"
+    ],
+    "model__max_depth": [
+      "3",
+      "5",
+      "8",
+      "None"
+    ],
+    "model__max_features": [
+      "sqrt",
+      "0.5",
+      "1.0"
+    ]
+  },
+  "results": {
+    "roc_auc": {
+      "mean": 0.8275042444821732,
+      "sd": 0.01626817728832515
+    },
+    "pr_auc_minority": {
+      "mean": 0.612756844401304,
+      "sd": 0.040075541784130427
+    },
+    "brier": {
+      "mean": 0.10421509737315948,
+      "sd": 0.00361981158019181
+    },
+    "balanced_acc": {
+      "mean": 0.7435766836445953,
+      "sd": 0.024299964205233747
+    },
+    "sensitivity_minority": {
+      "mean": 0.7473684210526316,
+      "sd": 0.023537557657892547
+    },
+    "specificity_minority": {
+      "mean": 0.7397849462365592,
+      "sd": 0.03831941866925907
+    },
+    "roc_auc_ci95": [
+      0.7278338555067415,
+      0.9306618686864866
+    ],
+    "pr_auc_ci95": [
+      0.4151906897341754,
+      0.8196840664392829
+    ],
+    "runtime_s": 616.1,
+    "chosen_params_per_outer_fold": [
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 2,
+        "model__max_features": 0.5,
+        "model__max_depth": 8
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 2,
+        "model__max_features": 0.5,
+        "model__max_depth": 8
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      },
+      {
+        "model__min_samples_leaf": 1,
+        "model__max_features": "sqrt",
+        "model__max_depth": null
+      }
+    ]
+  }
+}

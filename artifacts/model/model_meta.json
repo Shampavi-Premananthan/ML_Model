@@ -1,0 +1,84 @@
+{
+  "features": [
+    "Age",
+    "Creatinine",
+    "Na",
+    "Urea",
+    "K",
+    "FHCD",
+    "HR",
+    "RR",
+    "SBP",
+    "SpO2"
+  ],
+  "target": "Outcome (0 = hospital death, 1 = survived; coding from the source paper)",
+  "class_order": [
+    0,
+    1
+  ],
+  "hyperparameters": {
+    "depth": 6,
+    "iterations": 300,
+    "l2_leaf_reg": 10.0,
+    "learning_rate": 0.02,
+    "random_strength": 1.0
+  },
+  "hyperparameter_selection": "most common joint config in 16 of 25 outer CV folds",
+  "n_patients": 112,
+  "n_deaths": 19,
+  "seed": 42,
+  "training_ranges": {
+    "Age": [
+      15.0,
+      89.0
+    ],
+    "Creatinine": [
+      25.0,
+      200.0
+    ],
+    "Na": [
+      124.0,
+      147.0
+    ],
+    "Urea": [
+      9.0,
+      153.0
+    ],
+    "K": [
+      2.0,
+      7.0
+    ],
+    "FHCD": [
+      0.0,
+      1.0
+    ],
+    "HR": [
+      35.2,
+      148.2
+    ],
+    "RR": [
+      15.0,
+      38.4
+    ],
+    "SBP": [
+      72.0,
+      184.2
+    ],
+    "SpO2": [
+      82.2,
+      100.0
+    ]
+  },
+  "training_medians": {
+    "Age": 62.0,
+    "Creatinine": 91.0,
+    "Na": 138.5,
+    "Urea": 40.0,
+    "K": 4.0,
+    "FHCD": 0.0,
+    "HR": 78.4,
+    "RR": 20.2,
+    "SBP": 126.1,
+    "SpO2": 98.0
+  }
+}

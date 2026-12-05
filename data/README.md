@@ -41,12 +41,22 @@ Facts taken from that paper (not from the CSV):
   the paper's own limitations: small sample, single hospital unit, manual extraction.
 - The authors themselves released the data openly on Zenodo under CC BY 4.0.
 
-## Redistribution
+## Redistribution - confirmed by the authors
 
-The licence (CC BY 4.0) permits sharing adapted material with attribution and a note that
-changes were made. The repository still does not store the raw rows; a derived dataset
-(with this attribution and a list of every transformation) is published separately.
-The authors were also contacted as a courtesy.
+On 5 December 2026 the first author (Lahiru Rajapaksha, copied to the co-authors) confirmed
+by email:
+
+- `Outcome`: **1 = survived (93 patients), 0 = died (19 patients)** - the patient's hospital
+  outcome, not a cardiac-arrest event as such.
+- CC BY 4.0 permits adapting, cleaning and republishing a processed version (for example
+  on Kaggle), provided that we: (1) cite both the Zenodo dataset (DOI 10.5281/zenodo.7603772)
+  and the paper (BioMedInformatics 2024, 4(1), 3; DOI 10.3390/biomedinformatics4010003),
+  (2) link the licence (https://creativecommons.org/licenses/by/4.0/),
+  (3) clearly document every modification, and (4) add no further legal or technical
+  restrictions.
+
+The derived CSVs are kept locally under `data/published/` and are excluded from Git; the data
+card is tracked separately. The raw source file is also not stored in this repository.
 
 ## What was found in the file (reproducible with `python -m src.data.profile`)
 
