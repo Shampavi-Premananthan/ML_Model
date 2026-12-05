@@ -1,21 +1,8 @@
-# Machine Learning Model
+# CardioGuard SL
 
-A small scikit-learn starter project. The example trains a classifier on scikit-learn's built-in Iris dataset, so no dataset download is needed.
+Explainable and reliable machine learning on a Sri Lankan cardiac patient dataset
+(CM3720 Machine Learning continuous assessment, University of Moratuwa).
 
-## Setup
+> **Academic research prototype. Not a medical device, diagnosis or medical advice.**
 
-Use Python 3.10 or newer:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-
-## Run
-
-```powershell
-python src\train.py
-```
-
-The script prints the test accuracy and a classification report. Replace the Iris example and its data-loading code with the data and prediction task for your project.
+Status: work in progress. Dataset link, deployment link and results will be added as each is completed and verified.

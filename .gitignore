@@ -1,11 +1,11 @@
 .venv/
-venv/
 __pycache__/
-*.py[cod]
+*.pyc
+.ipynb_checkpoints/
 .pytest_cache/
-.vscode/
-.idea/
-*.joblib
-*.pkl
-*.model
-data/
+.env
+# Source dataset is NOT redistributed here (see data/README.md)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
